@@ -124,11 +124,17 @@ a { color: inherit; }
 .side { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .tile { background: var(--mist); padding: 24px 24px 0; display: flex; flex-direction: column; gap: 16px; }
 .tile p { font-family: var(--serif); font-weight: 700; font-size: var(--s-body); }
-.tile svg { display: block; width: 100%; height: auto; }
+.tile svg { display: block; width: 100%; height: auto; max-height: 420px; }
+.tile .band.b0 { fill: color-mix(in srgb, var(--mist) 80%, var(--bg)); }
+.tile .band.b1 { fill: var(--mist); }
+.tile .tick { fill: var(--soft); font-family: var(--sans); font-size: 8px; font-variant-numeric: tabular-nums; }
 .tile .peak-a { fill: var(--ink); }
-.tile .peak-b { fill: var(--soft); }
-.tile text { fill: var(--ink); font-family: var(--sans); font-size: 15px; }
-.tile .alt { font-variant-numeric: tabular-nums; fill: var(--soft); }
+.tile .peak-b { fill: var(--cypress); }
+.tile .snow { fill: var(--bg); }
+.tile .cloud { fill: var(--bg); opacity: .85; }
+.tile .lab { fill: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 13px; }
+.tile .alt { fill: var(--ink); font-family: var(--sans); font-size: 10px; font-variant-numeric: tabular-nums; }
+.tile .pk { transform-box: fill-box; transform-origin: 50% 100%; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
 .facts dt { font-size: var(--s-small); color: var(--soft); }
 .facts dd { font-family: var(--serif); font-weight: 700; font-size: var(--s-lead); font-variant-numeric: tabular-nums; }
@@ -192,6 +198,9 @@ a { color: inherit; }
     .end-name span:nth-child(4) { animation-range: entry 22% cover 52%; }
     .end-name span:nth-child(5) { animation-range: entry 26% cover 56%; }
     .end-name span:nth-child(6) { animation-range: entry 30% cover 60%; }
+    .tile .pk-b { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .tile .pk-a { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+    .tile .cloud { animation: cloud-drift linear both; animation-timeline: view(); }
     .rcard { animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
   /* 從選單跳到段落時，標題閃一下提示到了 */
@@ -203,6 +212,8 @@ a { color: inherit; }
 @keyframes drift-y { from { transform: translateY(-4%) scale(1.08); } to { transform: translateY(4%) scale(1.08); } }
 @keyframes letter { from { opacity: .15; transform: translateY(40%); } to { opacity: 1; transform: none; } }
 @keyframes card-in { from { transform: rotate(4deg) translateY(160px); } to { transform: rotate(-2deg) translateY(60px); } }
+@keyframes grow { from { transform: scaleY(.35); } to { transform: none; } }
+@keyframes cloud-drift { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
 @keyframes arrive { 0% { opacity: .3; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .end > img { animation: none; }
@@ -326,13 +337,21 @@ a { color: inherit; }
       <div class="side rise d2">
         <div class="tile">
           <p>同一把尺畫的兩座山</p>
-          <svg viewBox="0 0 300 210" role="img" aria-label="雪山 3,886 公尺與 K2 8,611 公尺的高度比例">
-            <polygon class="peak-b" points="0,210 70,115 140,210"/>
-            <polygon class="peak-a" points="120,210 215,48 300,210"/>
-            <text x="70" y="82" text-anchor="middle">雪山</text>
-            <text class="alt" x="70" y="102" text-anchor="middle">3,886 m</text>
-            <text x="215" y="16" text-anchor="middle">K2</text>
-            <text class="alt" x="215" y="36" text-anchor="middle">8,611 m</text>
+          <svg viewBox="0 0 320 240" role="img" aria-label="雪山 3,886 公尺與 K2 8,611 公尺，按同一比例畫出的山形">
+            <rect class="band b0" x="0" y="181.8" width="320" height="46.2"/><rect class="band b1" x="0" y="135.6" width="320" height="46.2"/><rect class="band b0" x="0" y="89.3" width="320" height="46.3"/><rect class="band b1" x="0" y="43.1" width="320" height="46.2"/><rect class="band b0" x="0" y="20.0" width="320" height="23.1"/><text class="tick" x="4" y="178.8">2,000 m</text><text class="tick" x="4" y="132.6">4,000 m</text><text class="tick" x="4" y="86.3">6,000 m</text><text class="tick" x="4" y="40.1">8,000 m</text>
+            <g class="pk pk-b">
+              <polygon class="peak-b" points="10,240 10,228 30,200 42,192 55,170 66,160 74,146 80,138.2 88,149 96,152 108,172 122,188 140,206 152,240"/>
+              <polygon class="snow" points="74,146 80,138.2 88,149 84,147 80,151 77,147"/>
+            </g>
+            <g class="pk pk-a">
+              <polygon class="peak-a" points="136,240 140,228 165,190 180,170 195,140 210,110 222,80 232,50 240,29.0 248,44 256,58 266,90 278,118 292,160 306,196 320,228 320,240"/>
+              <polygon class="snow" points="222,80 232,50 240,29.0 248,44 256,58 266,90 258,84 250,92 242,78 234,90 228,82"/>
+            </g>
+            <path class="cloud" d="M0 186 q16 -9 32 -2 q14 -10 30 -1 q18 -8 34 0 q16 -9 30 1 q16 -7 30 -1 l0 12 q-16 6 -32 0 q-16 7 -32 0 q-16 6 -30 0 q-16 7 -32 0 q-16 6 -30 0z"/>
+            <text class="lab" x="80" y="116.19999999999999" text-anchor="middle">雪山</text>
+            <text class="alt" x="80" y="130.2" text-anchor="middle">3,886 m</text>
+            <text class="lab" x="232" y="17.0" text-anchor="end" dx="-14">K2</text>
+            <text class="alt" x="232" y="31.0" text-anchor="end" dx="-14">8,611 m</text>
           </svg>
         </div>
         <dl class="facts">

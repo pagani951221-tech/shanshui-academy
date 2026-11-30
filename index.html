@@ -138,11 +138,12 @@ a { color: inherit; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
 .facts dt { font-size: var(--s-small); color: var(--soft); }
 .facts dd { font-family: var(--serif); font-weight: 700; font-size: var(--s-lead); font-variant-numeric: tabular-nums; }
-.press { grid-column: 1 / 9; margin-top: 40px; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; }
+.press { grid-column: 1 / 9; margin-top: 40px; display: flex; flex-direction: column; gap: .5rem; }
+.press a { text-underline-offset: 3px; }
 .press h3 { font-size: var(--s-lead); width: 100%; }
 
 /* 起步：一張回函卡 */
-.reply { background: var(--surface); color: var(--ink); overflow: hidden; padding-top: clamp(96px, 10vw, 160px); }
+.reply { background: var(--surface); color: var(--ink); overflow: hidden; padding-top: clamp(56px, 6vw, 96px); }
 .reply .grid { align-items: end; }
 .reply .lead { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 64px; align-self: end; }
 .reply .lead h2 { font-size: var(--s-head); }
@@ -211,7 +212,7 @@ a { color: inherit; }
 @keyframes slowzoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes drift-y { from { transform: translateY(-4%) scale(1.08); } to { transform: translateY(4%) scale(1.08); } }
 @keyframes letter { from { opacity: .15; transform: translateY(40%); } to { opacity: 1; transform: none; } }
-@keyframes card-in { from { transform: rotate(4deg) translateY(160px); } to { transform: rotate(-2deg) translateY(60px); } }
+@keyframes card-in { from { transform: rotate(3deg) translateY(100px); } to { transform: rotate(-2deg) translateY(60px); } }
 @keyframes grow { from { transform: scaleY(.35); } to { transform: none; } }
 @keyframes cloud-drift { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
 @keyframes arrive { 0% { opacity: .3; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
@@ -298,7 +299,7 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="zones wrap" aria-labelledby="zones-h">
+  <section class="zones wrap" id="zones" aria-labelledby="zones-h">
     <div class="grid">
       <div class="zones-head rise">
         <h2 id="zones-h">認識山水</h2>
@@ -325,7 +326,7 @@ a { color: inherit; }
     <div class="grid">
       <div class="guide-head rise">
         <h2 id="guide-h">帶路的人 江國華</h2>
-        <p>十七歲開始登山，第一座是雪山。後來走向海外高峰，<span class="tbc">足跡到過世界第二高峰 K2</span>。2022 年把這段歷程寫成碩士論文。</p>
+        <p>十七歲開始登山，第一座是雪山。他也是攝影家：1999 年 6 月和江永達取道新疆，成為最早實地探訪 K2 的台灣人，還深入 Skyang Lungpa 冰河，拍下迦舒布朗峰群的北面。2022 年把這段歷程寫成碩士論文。</p>
       </div>
       <figure class="wide rise d1">
         <img src="img/jiayang.jpg" width="1600" height="1067" alt="雪山山脈的佳陽山" loading="lazy">
@@ -356,14 +357,15 @@ a { color: inherit; }
         </div>
         <dl class="facts">
           <div><dt>第一座山</dt><dd>雪山 3,886 m</dd></div>
-          <div><dt>世界第二高峰</dt><dd>K2 8,611 m</dd></div>
+          <div><dt>1999 年探訪</dt><dd>K2 8,611 m</dd></div>
           <div><dt>開始登山</dt><dd>17 歲</dd></div>
           <div><dt>碩士論文</dt><dd>2022</dd></div>
         </dl>
       </div>
       <div class="press">
         <h3>媒體紀錄</h3>
-        <p>公共電視紀錄片《夢想巔峰》<span class="tbc">播出年份</span></p>
+        <p>公共電視紀錄片《夢想巔峰》，2009 年，導演柯金源 <span class="tbc">片中段落待確認</span></p>
+        <p>中華民國健行登山會〈<a href="https://www.alpineclub.org.tw/p/405-1116-10492,c2480.php">K2王者之山</a>〉，文中照片由江國華提供</p>
         <p>《大地地理雜誌》K2 報導 <span class="tbc">期號</span></p>
         <p>《台灣山岳》<span class="tbc">期號</span></p>
       </div>
@@ -394,6 +396,7 @@ a { color: inherit; }
   <div class="end-top">
     <ul>
       <li><a href="#feast">森林饗宴</a></li>
+      <li><a href="#zones">認識山水</a></li>
       <li><a href="#guide">帶路的人</a></li>
     </ul>
     <p>台中出發<br>聯絡方式 <span class="tbc" style="color:var(--ink)">待補</span></p>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
 <style>
-/* 版面：地方說話。照片撐開每一幕，紙色卡片像山屋裡的節目單，從台中的森林一路往上走到雪山。 */
+/* 只用淺色調（使用者偏好）。版面：地方說話。照片撐開每一幕，紙色卡片像山屋裡的節目單，從台中的森林一路往上走到雪山。 */
 :root {
   --bg: #E6EBE6;           /* 山嵐紙色 */
   --surface: #D3DED5;      /* 苔綠 */
@@ -27,18 +27,7 @@
   --s-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
   --gut: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141A16; --surface: #1E2820; --mist: #26323A; --ink: #E6EBE4; --soft: #B4C0B6;
-    --cypress: #2F4329; --on-cypress: #EEF2EA; --flag: #6B5A1E;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141A16; --surface: #1E2820; --mist: #26323A; --ink: #E6EBE4; --soft: #B4C0B6;
-  --cypress: #2F4329; --on-cypress: #E8ECE3; --flag: #6B5A1E;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,8 +59,6 @@ a { color: inherit; }
 .wordmark { font-family: var(--serif); font-weight: 700; font-size: var(--s-lead); letter-spacing: .12em; }
 .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; max-width: 36rem; }
 .hero h1 { font-size: var(--s-head); line-height: 1.15; color: var(--cypress); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 { color: var(--ink); } }
-:root[data-theme="dark"] .hero h1 { color: var(--ink); }
 .hero-copy p { color: var(--ink); }
 .view { position: relative; overflow: hidden; background: var(--mist); min-height: 420px; }
 .view img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
@@ -131,23 +118,25 @@ a { color: inherit; }
 .guide { padding-block: clamp(120px, 14vw, 200px) clamp(96px, 10vw, 160px); }
 .guide-head { grid-column: 1 / 8; display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 72px; }
 .guide-head p { font-size: var(--s-lead); line-height: 1.5; max-width: 26em; }
-.wide { grid-column: 1 / 9; position: relative; aspect-ratio: 16 / 10; }
+.wide { grid-column: 1 / 9; position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .wide .note { position: absolute; top: 0; right: 0; width: min(340px, 70%); background: var(--bg); padding: 20px; font-size: var(--s-body); display: flex; flex-direction: column; gap: .75rem; }
 .wide .note blockquote { font-family: var(--serif); font-size: var(--s-lead); line-height: 1.5; }
-.side { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 24px; }
-.tile { background: var(--mist); aspect-ratio: 4 / 5; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-.tile svg { width: 100%; height: auto; flex: 1; }
-.tile .peak-a { fill: var(--cypress); }
-.tile .peak-b { fill: color-mix(in srgb, var(--cypress) 55%, var(--mist)); }
-.tile text { fill: var(--ink); font-family: var(--sans); font-size: 16px; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+.side { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.tile { background: var(--mist); padding: 24px 24px 0; display: flex; flex-direction: column; gap: 16px; }
+.tile p { font-family: var(--serif); font-weight: 700; font-size: var(--s-body); }
+.tile svg { display: block; width: 100%; height: auto; }
+.tile .peak-a { fill: var(--ink); }
+.tile .peak-b { fill: var(--soft); }
+.tile text { fill: var(--ink); font-family: var(--sans); font-size: 15px; }
+.tile .alt { font-variant-numeric: tabular-nums; fill: var(--soft); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
 .facts dt { font-size: var(--s-small); color: var(--soft); }
 .facts dd { font-family: var(--serif); font-weight: 700; font-size: var(--s-lead); font-variant-numeric: tabular-nums; }
 .press { grid-column: 1 / 9; margin-top: 40px; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; }
 .press h3 { font-size: var(--s-lead); width: 100%; }
 
 /* 起步：一張回函卡 */
-.reply { background: var(--cypress); color: var(--on-cypress); overflow: hidden; padding-top: clamp(96px, 10vw, 160px); }
+.reply { background: var(--surface); color: var(--ink); overflow: hidden; padding-top: clamp(96px, 10vw, 160px); }
 .reply .grid { align-items: end; }
 .reply .lead { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 64px; align-self: end; }
 .reply .lead h2 { font-size: var(--s-head); }
@@ -196,7 +185,7 @@ a { color: inherit; }
   .view img.on { animation: slowzoom 7s ease-out both; }
   /* 照片隨捲動輕輕位移，像走在山路上 */
   @supports (animation-timeline: view()) {
-    .feast > img, .wide img, .intro figure img { animation: drift-y linear both; animation-timeline: view(); }
+    .feast > img, .wide img { animation: drift-y linear both; animation-timeline: view(); }
     .end-name span { display: inline-block; animation: letter linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
     .end-name span:nth-child(2) { animation-range: entry 14% cover 44%; }
     .end-name span:nth-child(3) { animation-range: entry 18% cover 48%; }
@@ -230,12 +219,11 @@ a { color: inherit; }
   .intro .say { padding-top: 0; }
   .intro .say p { text-indent: 0; }
   .zone-view { margin-top: 20px; }
-  .wide { aspect-ratio: 4 / 3; }
+  .wide { aspect-ratio: 4 / 3; overflow: visible; }
   .wide .note { position: static; width: auto; padding: 20px 0 0; background: none; }
   .side { margin-top: 32px; }
-  .tile { aspect-ratio: 3 / 2; }
   .reply .lead { padding-bottom: 32px; }
-  .wide img, .intro figure img { animation: none !important; }
+  .wide img { animation: none !important; }
   .rcard { animation: none !important; transform: rotate(-1deg) translateY(48px); width: 90%; justify-self: center; aspect-ratio: auto; padding: 32px 24px 72px; }
   .end { min-height: 88svh; }
 }
@@ -337,13 +325,15 @@ a { color: inherit; }
       </figure>
       <div class="side rise d2">
         <div class="tile">
-          <svg viewBox="0 0 300 240" role="img" aria-label="雪山 3,886 公尺與 K2 8,611 公尺的高度比例">
-            <polygon class="peak-b" points="20,220 95,119 170,220"/>
-            <polygon class="peak-a" points="110,220 205,20 290,220"/>
-            <text x="60" y="110">雪山</text>
-            <text x="190" y="14">K2</text>
-          </svg>
           <p>同一把尺畫的兩座山</p>
+          <svg viewBox="0 0 300 210" role="img" aria-label="雪山 3,886 公尺與 K2 8,611 公尺的高度比例">
+            <polygon class="peak-b" points="0,210 70,115 140,210"/>
+            <polygon class="peak-a" points="120,210 215,48 300,210"/>
+            <text x="70" y="82" text-anchor="middle">雪山</text>
+            <text class="alt" x="70" y="102" text-anchor="middle">3,886 m</text>
+            <text x="215" y="16" text-anchor="middle">K2</text>
+            <text class="alt" x="215" y="36" text-anchor="middle">8,611 m</text>
+          </svg>
         </div>
         <dl class="facts">
           <div><dt>第一座山</dt><dd>雪山 3,886 m</dd></div>

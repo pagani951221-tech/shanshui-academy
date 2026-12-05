@@ -160,7 +160,7 @@ a { color: inherit; }
 .rcard h3 { font-size: var(--s-lead); }
 .rcard .slot { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.5rem; text-align: left; max-width: 22em; margin-inline: auto; }
 .rcard .slot dt { color: var(--soft); }
-.rcard .bar { min-height: 56px; display: flex; align-items: center; justify-content: center; background: var(--cypress); color: var(--on-cypress); font-weight: 500; }
+.rcard .bar { text-decoration: none; min-height: 56px; display: flex; align-items: center; justify-content: center; background: var(--cypress); color: var(--on-cypress); font-weight: 500; }
 
 /* 結尾：雲海上的名字 */
 .end { position: relative; min-height: 100svh; color: #F1F3EE; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
@@ -169,6 +169,7 @@ a { color: inherit; }
 .end-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 3rem; padding-top: 32px; }
 .end-top ul { display: flex; flex-direction: column; gap: .25rem; }
 .end-top a { text-decoration: none; }
+.rcard .bar:hover { text-decoration: underline; text-underline-offset: 4px; }
 .end-top a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .end-name { font-family: var(--serif); font-weight: 700; font-size: clamp(3rem, 13.5vw, 13rem); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
 .end-bottom { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 32px; }
@@ -399,8 +400,9 @@ a { color: inherit; }
           <dt>內容</dt><dd>登山講座（江國華）、唱歌教學（小黑老師），備有點心</dd>
           <dt>費用</dt><dd>每人 NT$1,200</dd>
           <dt>名額</dt><dd>10 位，額滿為止</dd>
+          <dt>電話</dt><dd><a href="tel:0921672423">0921-672-423</a><br><a href="tel:0903390475">0903-390-475</a></dd>
         </dl>
-        <p class="bar">報名方式即將公布</p>
+        <a class="bar" href="https://line.me/ti/p/DVs_lVXQbH" target="_blank" rel="noopener">加 LINE 報名</a>
       </div>
     </div>
   </section>
@@ -414,7 +416,7 @@ a { color: inherit; }
       <li><a href="#zones">認識山水</a></li>
       <li><a href="#guide">帶路的人</a></li>
     </ul>
-    <p>台中出發<br>聯絡方式 <span class="tbc" style="color:var(--ink)">待補</span></p>
+    <p>台中出發<br><a href="https://line.me/ti/p/DVs_lVXQbH" target="_blank" rel="noopener">LINE 報名</a><br><a href="tel:0921672423">0921-672-423</a><br><a href="tel:0903390475">0903-390-475</a></p>
   </div>
   <div class="end-bottom">
     <p class="end-name" aria-label="山水運動學苑"><span aria-hidden="true">山</span><span aria-hidden="true">水</span><span aria-hidden="true">運</span><span aria-hidden="true">動</span><span aria-hidden="true">學</span><span aria-hidden="true">苑</span></p>

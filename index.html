@@ -4,7 +4,7 @@
 <title>山水運動學苑</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="山水運動學苑從台中出發，帶人走進山裡。第一個活動森林饗宴：唱歌、踏青、認識山水、爬山，備有點心。">
+<meta name="description" content="山水運動學苑第一場森林饗宴：12 月 13 日上午，登山家江國華的登山講座與小黑老師的唱歌教學，限 6 位。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
@@ -84,11 +84,16 @@ a { color: inherit; }
 .card-head { display: flex; flex-direction: column; gap: .75rem; }
 .card h2 { font-size: var(--s-head); }
 .card-head p { color: var(--soft); }
-.items { display: flex; flex-direction: column; gap: 1.75rem; max-width: 420px; width: 100%; margin-inline: auto; text-align: left; }
-.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: .25rem; }
-.items h3 { font-size: var(--s-lead); }
-.items .who { font-weight: 500; align-self: baseline; text-align: right; }
-.items p { grid-column: 1 / -1; color: var(--soft); font-size: var(--s-body); }
+.part { display: flex; flex-direction: column; gap: .75rem; max-width: 440px; width: 100%; margin-inline: auto; text-align: left; }
+.part-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
+.part-head h3 { font-size: var(--s-lead); }
+.part .who { font-weight: 500; }
+.part .bio { color: var(--soft); }
+.items { display: flex; flex-direction: column; gap: 1rem; padding: .5rem 0 0; counter-reset: c; }
+.items li { padding: 14px 16px; background: var(--surface); }
+.items h4 { margin: 0 0 .25rem; font-family: var(--serif); font-size: var(--s-body); }
+.items p { color: var(--soft); }
+.snack { font-weight: 500; }
 .card-foot { font-family: var(--serif); font-size: var(--s-lead); }
 
 /* 認識山水：從台中往上走 */
@@ -254,8 +259,8 @@ a { color: inherit; }
       <a href="#guide">帶路的人</a>
     </nav>
     <div class="hero-copy">
-      <h1>森林饗宴<br>在山裡一起唱歌</h1>
-      <p>第一場 12 月 13 日（日）上午 9:00–11:00，地點在鳳梨酥音樂短期補習班。唱歌、踏青、認識山水、爬山，現場備有點心。每人 NT$1,200，限 6 位。</p>
+      <h1>森林饗宴<br>聽山，也唱歌</h1>
+      <p>第一場 12 月 13 日（日）上午 9:00–11:00，地點在鳳梨酥音樂短期補習班。前半段由登山家江國華講山，後半段由小黑老師教唱歌，備有點心。每人 NT$1,200，限 6 位。</p>
       <a class="btn" href="#feast">看活動內容</a>
     </div>
   </div>
@@ -276,7 +281,7 @@ a { color: inherit; }
       </div>
       <figure class="rise d1">
         <img src="img/trail.jpg" width="1024" height="1280" alt="阿里山森林步道，石板路穿過高大的紅檜與巨木" loading="lazy">
-        <figcaption>阿里山森林步道。森林饗宴會在這樣的林子裡度過一天。</figcaption>
+        <figcaption>阿里山森林步道。課堂上會從這樣的山林談起。</figcaption>
       </figure>
     </div>
   </section>
@@ -286,15 +291,22 @@ a { color: inherit; }
     <div class="card rise">
       <div class="card-head">
         <h2 id="feast-h">森林饗宴</h2>
-        <p>走進森林，過不趕路的一天</p>
+        <p>兩小時的小班課：聽登山家講山，再一起唱歌</p>
       </div>
-      <ul class="items">
-        <li><h3>唱歌</h3><span class="who">小黑老師教唱</span><p>走到一處好地方，停下來，一起唱。山谷就是音樂廳。</p></li>
-        <li><h3>踏青</h3><span class="who">全員</span><p>沿著林道和溪邊慢慢走，不求快，也不求遠。</p></li>
-        <li><h3>認識山水</h3><span class="who">嚮導解說</span><p>這是什麼樹，這條溪從哪裡來，遠方那座是什麼山。</p></li>
-        <li><h3>爬山</h3><span class="who">視場次</span><p>想往上走的人，由嚮導帶隊，爬一段到稜線上看風景。</p></li>
-        <li><h3>點心</h3><span class="who">現場備有</span><p>走累了、唱完了，坐下來吃點東西。</p></li>
-      </ul>
+      <div class="part">
+        <div class="part-head"><h3>前半段 · 登山講座</h3><span class="who">講師 江國華</span></div>
+        <p class="bio">登山家、攝影家。十七歲首登雪山，1999 年取道新疆，成為最早實地探訪 K2 的台灣人。2022 年以自身的山林歷程完成碩士論文。</p>
+        <ol class="items">
+          <li><h4>如何登上最高峰</h4><p>從第一座百岳到海外高峰，準備、訓練與心態。</p></li>
+          <li><h4>登山嚮導的功夫</h4><p>帶隊、判斷天候與照顧隊員，嚮導在山上做的事。</p></li>
+          <li><h4>山林之美</h4><p>用攝影家的眼睛，看台灣與世界的山。</p></li>
+        </ol>
+      </div>
+      <div class="part">
+        <div class="part-head"><h3>後半段 · 唱歌教學</h3><span class="who">講師 小黑老師</span></div>
+        <p class="bio">從發聲開始，帶大家一起開口唱，不需要任何基礎。</p>
+      </div>
+      <p class="snack">課程中備有點心</p>
       <p class="card-foot">12 月 13 日（日）上午 9:00–11:00<br>鳳梨酥音樂短期補習班<br>每人 NT$1,200，限 6 位</p>
     </div>
   </section>
@@ -375,15 +387,15 @@ a { color: inherit; }
   <section class="reply wrap" aria-labelledby="reply-h">
     <div class="grid">
       <div class="lead rise">
-        <h2 id="reply-h">放心跟我們上山</h2>
-        <p>每場活動由江國華與台中在地的登山嚮導共同帶隊，依參加者的體能安排路線與步調，第一次上山也能安心參加。</p>
+        <h2 id="reply-h">小班上課，放心參加</h2>
+        <p>每場限 6 位，講師能照顧到每個人。沒有登山經驗、沒有唱歌基礎都可以來。</p>
       </div>
       <div class="rcard">
         <h3>第一場森林饗宴</h3>
         <dl class="slot">
           <dt>日期</dt><dd>12 月 13 日（日）上午 9:00–11:00</dd>
           <dt>地點</dt><dd>鳳梨酥音樂短期補習班 <span class="tbc">地址待補</span></dd>
-          <dt>內容</dt><dd>唱歌、踏青、認識山水、爬山、點心</dd>
+          <dt>內容</dt><dd>登山講座（江國華）、唱歌教學（小黑老師），備有點心</dd>
           <dt>費用</dt><dd>每人 NT$1,200</dd>
           <dt>名額</dt><dd>6 位，額滿為止</dd>
         </dl>

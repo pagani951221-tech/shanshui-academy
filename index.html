@@ -124,8 +124,8 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .singer { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
 .singer .txt { display: flex; flex-direction: column; gap: 14px; }
 .singer .txt > p { color: var(--soft); }
-.singer .score { background: var(--bg); border-radius: 22px; padding: 28px; }
-.singer .score svg { width: 100%; height: auto; display: block; }
+.singer .portrait { border-radius: 22px; overflow: hidden; max-width: 440px; justify-self: center; width: 100%; }
+.singer .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 .creds { display: grid; gap: 10px; }
 .creds li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 10px; font-size: .9375rem; }
 .creds li::before { content: "♪"; color: var(--green); }
@@ -174,7 +174,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 @media (max-width: 900px) {
   .hero-body, .course .pair, .guide, .chart, .singer, .join .two { grid-template-columns: 1fr; }
   .top ul { display: none; }
-  .singer .score { order: -1; }
+  .singer .portrait { order: -1; }
 }
 @media (max-width: 480px) {
   .plan, .venue, .signup .body, .lesson .body { padding: 24px 22px; }
@@ -333,14 +333,9 @@ section { padding-block: clamp(72px, 9vw, 128px); }
           </ul>
           <p>課堂從呼吸與發聲開始，帶大家一起開口唱，不需要任何基礎。<a href="https://heipisinging.com/" target="_blank" rel="noopener">更多介紹</a></p>
         </div>
-        <div class="score rise" aria-hidden="true">
-          <svg viewBox="0 0 480 190">
-            <g stroke="#7A5A36" stroke-opacity=".35" stroke-width="1.5"><line x1="0" x2="480" y1="60" y2="60"/><line x1="0" x2="480" y1="85" y2="85"/><line x1="0" x2="480" y1="110" y2="110"/><line x1="0" x2="480" y1="135" y2="135"/><line x1="0" x2="480" y1="160" y2="160"/></g>
-            <text x="6" y="156" font-size="122" fill="#7A5A36" fill-opacity=".5" font-family="serif">𝄞</text>
-            <g fill="#2F5A47"><ellipse cx="130" cy="147" rx="11" ry="8"/><ellipse cx="185" cy="122" rx="11" ry="8"/><ellipse cx="240" cy="97" rx="11" ry="8"/><ellipse cx="295" cy="72" rx="11" ry="8"/><ellipse cx="350" cy="97" rx="11" ry="8"/><ellipse cx="405" cy="122" rx="11" ry="8"/></g>
-            <g stroke="#2F5A47" stroke-width="2.2"><line x1="140" x2="140" y1="147" y2="97"/><line x1="195" x2="195" y1="122" y2="72"/><line x1="250" x2="250" y1="97" y2="47"/><line x1="285" x2="285" y1="72" y2="122"/><line x1="340" x2="340" y1="97" y2="147"/><line x1="395" x2="395" y1="122" y2="172"/></g>
-          </svg>
-        </div>
+        <figure class="portrait rise">
+          <img src="img/xiaohei.webp" width="640" height="782" alt="小黑老師的個人照，穿黑色上衣雙手抱胸站在巷子裡" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>

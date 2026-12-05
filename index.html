@@ -127,8 +127,9 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .singer .portrait { border-radius: 22px; overflow: hidden; max-width: 440px; justify-self: center; width: 100%; }
 .singer .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 .creds { display: grid; gap: 10px; }
-.creds li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 10px; font-size: .9375rem; }
-.creds li::before { content: "♪"; color: var(--green); }
+/* 不用 grid：li 裡有連結時，文字和連結會被拆成不同格 */
+.creds li { position: relative; padding-left: 2rem; font-size: .9375rem; }
+.creds li::before { content: "♪"; color: var(--green); position: absolute; left: 0; }
 
 /* 地點與報名 */
 .join .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: stretch; }
@@ -136,8 +137,8 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .venue h3 { font-size: 1.5rem; }
 .venue address { font-style: normal; color: var(--soft); }
 .venue ul { display: grid; gap: 8px; margin-top: 4px; }
-.venue li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 10px; font-size: .9375rem; color: var(--soft); }
-.venue li::before { content: "·"; color: var(--green); font-weight: 700; }
+.venue li { position: relative; padding-left: 2rem; font-size: .9375rem; color: var(--soft); }
+.venue li::before { content: "·"; color: var(--green); font-weight: 700; position: absolute; left: 0; }
 .venue .btn { margin-top: auto; align-self: flex-start; }
 .signup { overflow: hidden; display: flex; flex-direction: column; }
 .signup .body { padding: 32px; display: flex; flex-direction: column; gap: 18px; flex: 1; }

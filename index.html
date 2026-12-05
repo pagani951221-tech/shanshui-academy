@@ -99,8 +99,8 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 /* 講師 */
 .teachers { background: var(--card); }
 .guide { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
-.guide figure { position: relative; border-radius: 22px; overflow: hidden; }
-.guide figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.guide figure { position: relative; border-radius: 22px; overflow: hidden; max-width: 440px; width: 100%; justify-self: center; }
+.guide figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .guide blockquote { position: absolute; left: 16px; bottom: 16px; background: var(--card); padding: 10px 18px; border-radius: 12px; font-family: var(--serif); font-weight: 900; font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); }
 .guide .txt { display: flex; flex-direction: column; gap: 16px; }
 .guide h3, .singer h3 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
@@ -278,7 +278,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 
       <div class="guide">
         <figure class="rise">
-          <img src="img/jiayang.jpg" width="1600" height="1067" alt="雪山山脈的佳陽山，山壁裸露，山腳長滿針葉林" loading="lazy">
+          <img src="img/jiang.jpg" width="800" height="1000" alt="江國華老師在松樹林裡，穿著刷毛上衣、圍著頸巾，屈膝擺出動作" loading="lazy">
           <blockquote>山道絕頂我為峰</blockquote>
         </figure>
         <div class="txt rise">
@@ -384,6 +384,6 @@ section { padding-block: clamp(72px, 9vw, 128px); }
       <p class="name">山水運動學苑</p>
       <p class="contact">台中<br><a href="https://line.me/ti/p/DVs_lVXQbH" target="_blank" rel="noopener">LINE 報名</a>・<a href="tel:0921672423">0921-672-423</a>・<a href="tel:0903390475">0903-390-475</a></p>
     </div>
-    <p class="credits">照片：<a href="https://commons.wikimedia.org/w/index.php?curid=57163694">“阿里山森林步道 alishan forest trail”</a> lienyuan lee, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>；<a href="https://commons.wikimedia.org/w/index.php?curid=61965464">“Mt.Jiayang 20170702”</a> Peellden, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。皆取自 Wikimedia Commons。</p>
+    <p class="credits">照片：<a href="https://commons.wikimedia.org/w/index.php?curid=57163694">“阿里山森林步道 alishan forest trail”</a> lienyuan lee, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>，取自 Wikimedia Commons。</p>
   </div>
 </footer>

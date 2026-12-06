@@ -99,8 +99,9 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 /* 講師 */
 .teachers { background: var(--card); }
 .guide { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
-.guide figure { position: relative; border-radius: 22px; overflow: hidden; max-width: 440px; width: 100%; justify-self: center; }
-.guide figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.gpics { display: grid; gap: 14px; }
+.guide figure { position: relative; border-radius: 22px; overflow: hidden; }
+.guide figure img { width: 100%; height: auto; }
 .guide blockquote { position: absolute; left: 16px; bottom: 16px; background: var(--card); padding: 10px 18px; border-radius: 12px; font-family: var(--serif); font-weight: 900; font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); }
 .guide .txt { display: flex; flex-direction: column; gap: 16px; }
 .guide h3, .singer h3 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
@@ -278,10 +279,12 @@ section { padding-block: clamp(72px, 9vw, 128px); }
       </div>
 
       <div class="guide">
-        <figure class="rise">
-          <img src="img/jiang.jpg" width="800" height="1000" alt="江國華老師在松樹林裡，穿著刷毛上衣、圍著頸巾，屈膝擺出動作" loading="lazy">
-          <blockquote>山道絕頂我為峰</blockquote>
-        </figure>
+        <div class="gpics rise">
+          <figure>
+            <img src="img/jiang-climb.jpg" width="900" height="900" alt="江國華老師戴著頭盔，用繩索攀樹，一腳蹬在樹幹上" loading="lazy">
+            <blockquote>山道絕頂我為峰</blockquote>
+          </figure>
+        </div>
         <div class="txt rise">
           <p class="eyebrow">前半段講師</p>
           <h3>江國華</h3>
@@ -292,6 +295,9 @@ section { padding-block: clamp(72px, 9vw, 128px); }
             <div><dt>開始登山</dt><dd>17 歲</dd></div>
             <div><dt>碩士論文</dt><dd>2022</dd></div>
           </dl>
+          <figure class="snow-pic">
+            <img src="img/jiang-snow.jpg" width="900" height="675" alt="三位登山者在風雪中的高山雪地上合影，穿著厚重的防風外套" loading="lazy">
+          </figure>
         </div>
       </div>
 

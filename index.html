@@ -116,7 +116,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .chart svg { width: 100%; height: auto; display: block; }
 .band.b0 { fill: #F1E8DB; } .band.b1 { fill: #EDE2D2; }
 .tick { font-size: 9px; fill: #8A7660; }
-.peak-a { fill: var(--green); } .peak-b { fill: #6F8F7D; } .snow { fill: #FBF8F2; }
+.peak-a { fill: var(--green); } .peak-m { fill: #4A7562; } .peak-b { fill: #8AA597; } .snow { fill: #FBF8F2; }
 .cloud { fill: #FBF8F2; opacity: .85; }
 .lab { font-family: var(--serif); font-weight: 900; font-size: 13px; fill: var(--ink); }
 .alt { font-size: 10px; fill: var(--soft); }
@@ -288,11 +288,11 @@ section { padding-block: clamp(72px, 9vw, 128px); }
         <div class="txt rise">
           <p class="eyebrow">前半段講師</p>
           <h3>江國華</h3>
-          <p>登山家、攝影家，山水運動學苑創辦人。十七歲首登雪山；1999 年 6 月和江永達取道新疆，成為最早實地探訪 K2 的台灣人，並深入 Skyang Lungpa 冰河，拍下迦舒布朗峰群的北面。2022 年以自身的山林歷程完成碩士論文《傑出戶外運動員認真休閒生命歷程之探索》。</p>
+          <p>登山家、攝影家，山水運動學苑創辦人。十七歲首登雪山；1999 年 6 月和江永達取道新疆，探索世界第二高峰 K2，並深入 Skyang Lungpa 冰河，拍下迦舒布朗峰群的北面。2007 年擔任台灣聖母峰教育登山隊攀登隊長，6 月登頂北美最高峰麥肯尼峰（6,194 m），過程收錄於公共電視紀錄片《夢想巔峰》。2022 年以自身的山林歷程完成碩士論文《傑出戶外運動員認真休閒生命歷程之探索》。</p>
           <dl class="facts">
             <div><dt>第一座山</dt><dd>雪山 3,886 m</dd></div>
-            <div><dt>1999 年探訪</dt><dd>K2 8,611 m</dd></div>
-            <div><dt>開始登山</dt><dd>17 歲</dd></div>
+            <div><dt>2007 年登頂</dt><dd>麥肯尼峰 6,194 m</dd></div>
+            <div><dt>1999 年探索</dt><dd>K2 8,611 m</dd></div>
             <div><dt>碩士論文</dt><dd>2022</dd></div>
           </dl>
           <figure class="snow-pic">
@@ -303,16 +303,20 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 
       <div class="chart">
         <div class="tile rise">
-          <p>同一把尺畫的兩座山</p>
-          <svg viewBox="0 0 320 240" role="img" aria-label="雪山 3,886 公尺與 K2 8,611 公尺，按同一比例畫出的山形">
+          <p>同一把尺畫的三座山</p>
+          <svg viewBox="0 0 320 240" role="img" aria-label="雪山 3,886 公尺、麥肯尼峰 6,194 公尺與 K2 8,611 公尺，按同一比例畫出的山形">
             <rect class="band b0" x="0" y="181.8" width="320" height="46.2"/><rect class="band b1" x="0" y="135.6" width="320" height="46.2"/><rect class="band b0" x="0" y="89.3" width="320" height="46.3"/><rect class="band b1" x="0" y="43.1" width="320" height="46.2"/><rect class="band b0" x="0" y="20.0" width="320" height="23.1"/><text class="tick" x="4" y="178.8">2,000 m</text><text class="tick" x="4" y="132.6">4,000 m</text><text class="tick" x="4" y="86.3">6,000 m</text><text class="tick" x="4" y="40.1">8,000 m</text>
-            <polygon class="peak-b" points="10,240 10,228 30,200 42,192 55,170 66,160 74,146 80,138.2 88,149 96,152 108,172 122,188 140,206 152,240"/>
-            <polygon class="snow" points="74,146 80,138.2 88,149 84,147 80,151 77,147"/>
             <polygon class="peak-a" points="136,240 140,228 165,190 180,170 195,140 210,110 222,80 232,50 240,29.0 248,44 256,58 266,90 278,118 292,160 306,196 320,228 320,240"/>
             <polygon class="snow" points="222,80 232,50 240,29.0 248,44 256,58 266,90 258,84 250,92 242,78 234,90 228,82"/>
+            <polygon class="peak-m" points="70,240 92,206 110,178 124,142 136,114 146,96 152,84.9 159,96 167,110 180,142 194,182 212,240"/>
+            <polygon class="snow" points="136,114 146,96 152,84.9 159,96 167,110 160,106 153,113 146,105 141,112"/>
+            <polygon class="peak-b" points="10,240 10,228 30,200 42,192 55,170 66,160 74,146 80,138.2 88,149 96,152 108,172 122,188 140,206 152,240"/>
+            <polygon class="snow" points="74,146 80,138.2 88,149 84,147 80,151 77,147"/>
             <path class="cloud" d="M0 186 q16 -9 32 -2 q14 -10 30 -1 q18 -8 34 0 q16 -9 30 1 q16 -7 30 -1 l0 12 q-16 6 -32 0 q-16 7 -32 0 q-16 6 -30 0 q-16 7 -32 0 q-16 6 -30 0z"/>
             <text class="lab" x="80" y="116.2" text-anchor="middle">雪山</text>
             <text class="alt" x="80" y="130.2" text-anchor="middle">3,886 m</text>
+            <text class="lab" x="152" y="64" text-anchor="middle">麥肯尼峰</text>
+            <text class="alt" x="152" y="77" text-anchor="middle">6,194 m</text>
             <text class="lab" x="232" y="17" text-anchor="end" dx="-14">K2</text>
             <text class="alt" x="232" y="31" text-anchor="end" dx="-14">8,611 m</text>
           </svg>
@@ -320,7 +324,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
         <div class="press rise">
           <h4>媒體紀錄</h4>
           <ul>
-            <li>公共電視紀錄片《夢想巔峰》，2009 年，導演柯金源</li>
+            <li>公共電視紀錄片<a href="https://youtu.be/KO-0B-hPEzg" target="_blank" rel="noopener">《夢想巔峰》</a>，導演柯金源：記錄 2007 年台灣聖母峰教育登山隊攀登北美最高峰麥肯尼峰，江國華任攀登隊長並登頂</li>
             <li>中華民國健行登山會〈<a href="https://www.alpineclub.org.tw/p/405-1116-10492,c2480.php">K2王者之山</a>〉，文中照片由江國華提供</li>
             <li>《大地地理雜誌》K2 報導</li>
             <li>《台灣山岳》</li>
